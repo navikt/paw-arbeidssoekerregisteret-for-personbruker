@@ -29,7 +29,7 @@
         "@navikt/ds-react": "8.22.1",
         "@navikt/nav-dekoratoren-moduler": "4.6.1",
         "@navikt/next-logger": "5.0.2",
-        "@navikt/oasis": "4.2.2",
+        "@navikt/oasis": "4.2.3",
         "@unleash/nextjs": "1.6.7",
         "jose": "6.2.17",
         "next": "16.4.6",
