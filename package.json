@@ -3,6 +3,7 @@
     "version": "0.1.0",
     "private": true,
     "packageManager": "pnpm@11.29.0",
+
     "scripts": {
         "biome:migrate": "biome migrate --write",
         "dev": "next dev",
@@ -40,6 +41,7 @@
     },
     "devDependencies": {
         "@biomejs/biome": "2.6.8",
+        "@navikt/browserslist-config-public": "1.0.1",
         "@storybook/addon-a11y": "10.6.8",
         "@storybook/addon-docs": "10.6.8",
         "@storybook/addon-links": "10.6.8",
