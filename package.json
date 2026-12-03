@@ -3,7 +3,9 @@
     "version": "0.1.0",
     "private": true,
     "packageManager": "pnpm@11.29.0",
-
+    "browserslist": [
+        "extends @navikt/browserslist-config-public"
+    ],
     "scripts": {
         "biome:migrate": "biome migrate --write",
         "dev": "next dev",
