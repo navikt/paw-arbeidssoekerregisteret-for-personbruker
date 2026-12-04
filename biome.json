@@ -11,7 +11,8 @@
             "!public/mockServiceWorker.js",
             "!msw",
             "!next-env.d.ts",
-            "!**/*.css"
+            "!**/*.css",
+            "!*.yaml"
         ]
     },
     "formatter": {

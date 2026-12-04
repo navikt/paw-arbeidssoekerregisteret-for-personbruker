@@ -1,7 +1,7 @@
 import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, XMarkIcon } from '@navikt/aksel-icons';
 import { lagHentTekstForSprak, type Sprak } from '@navikt/arbeidssokerregisteret-utils';
 import { ActionMenu, Box, Button, Chips, ErrorMessage, HStack } from '@navikt/ds-react';
-import { useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { alfabetiskSortering } from '@/lib/hent-yrkeskategorier';
 import { loggUnderkategoriFilter } from '@/lib/tracking';
 
@@ -119,6 +119,14 @@ function UnderkategoriVelger(props: Props) {
     const [aktivNode, settAktivNode] = useState<string | null>(null);
     const id = useId();
     const errorId = useId();
+    const forsteMenypunktRef = useRef<HTMLDivElement>(null);
+
+    // Når visningen i menyen byttes, forsvinner menypunktet som hadde fokus.
+    // Flytt fokus til første menypunkt i ny visning, ellers lukkes menyen.
+    // biome-ignore lint/correctness/useExhaustiveDependencies: effekten skal kjøre når visningen (aktivNode) byttes
+    useEffect(() => {
+        forsteMenypunktRef.current?.focus();
+    }, [aktivNode]);
 
     const tekst = lagHentTekstForSprak(TEKSTER, props.sprak);
     const aktiveKategorier = hentAktiveKategorier(options, aktivNode);
@@ -154,6 +162,7 @@ function UnderkategoriVelger(props: Props) {
                         {aktivNode !== null && (
                             <>
                                 <ActionMenu.Item
+                                    ref={forsteMenypunktRef}
                                     onSelect={(e) => {
                                         e.preventDefault();
                                         e.stopPropagation();
@@ -186,7 +195,7 @@ function UnderkategoriVelger(props: Props) {
                             </>
                         )}
 
-                        {aktiveKategorier.map((kat: any) => {
+                        {aktiveKategorier.map((kat: any, index: number) => {
                             const harUnderkategorier =
                                 Array.isArray(kat.underKategorier) && kat.underKategorier.length > 0;
                             const checked = harUnderkategorier
@@ -195,6 +204,7 @@ function UnderkategoriVelger(props: Props) {
                             return (
                                 <ActionMenu.CheckboxItem
                                     key={kat.navn}
+                                    ref={aktivNode === null && index === 0 ? forsteMenypunktRef : undefined}
                                     checked={checked}
                                     onCheckedChange={(checked) => {
                                         if (harUnderkategorier) {

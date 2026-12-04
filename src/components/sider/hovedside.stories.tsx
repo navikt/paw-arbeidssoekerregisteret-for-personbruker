@@ -227,7 +227,7 @@ export const TastaturStyrkLoft: Story = {
         await keyboardUntilMenuItemFocused(itKategori, 'ArrowDown');
         await userEvent.keyboard('{Enter}');
         const velgAlleYrker = screen.getByRole('menuitemcheckbox', { name: 'Velg alle' });
-        await keyboardUntilMenuItemFocused(velgAlleYrker, 'ArrowUp');
+        await keyboardUntilMenuItemFocused(velgAlleYrker, 'ArrowDown');
         await userEvent.keyboard('{Enter}');
         await userEvent.keyboard('{Escape}');
 
@@ -238,7 +238,7 @@ export const TastaturStyrkLoft: Story = {
         await keyboardUntilMenuItemFocused(osloOmraade, 'ArrowDown');
         await userEvent.keyboard('{Enter}');
         const velgAlleOmraader = screen.getByRole('menuitemcheckbox', { name: 'Velg alle' });
-        await keyboardUntilMenuItemFocused(velgAlleOmraader, 'ArrowUp');
+        await keyboardUntilMenuItemFocused(velgAlleOmraader, 'ArrowDown');
         await userEvent.keyboard('{Enter}');
         await userEvent.keyboard('{Escape}');
 
