@@ -2,7 +2,8 @@ import { BodyShort, Box, Heading, List, VStack } from '@navikt/ds-react';
 import { Link } from '@navikt/ds-react/Link';
 import { ListItem } from '@navikt/ds-react/List';
 import { PageBlock } from '@navikt/ds-react/Page';
-import NextLink from 'next/link';
+
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
 export default async function NotFound() {
     return (
@@ -20,9 +21,7 @@ export default async function NotFound() {
                             <List>
                                 <ListItem>Bruk gjerne søket eller menyen</ListItem>
                                 <ListItem>
-                                    <Link as={NextLink} href="/">
-                                        Gå til arbeidssøkerregisterets forside
-                                    </Link>
+                                    <Link href={BASE_PATH || '/'}>Gå til arbeidssøkerregisterets forside</Link>
                                 </ListItem>
                             </List>
                         </VStack>
@@ -33,7 +32,7 @@ export default async function NotFound() {
                             <BodyShort spacing>The page you requested cannot be found.</BodyShort>
                             <BodyShort>
                                 Go to the{' '}
-                                <Link as={NextLink} href="/en" inlineText>
+                                <Link href={`${BASE_PATH}/en`} inlineText>
                                     job seeker front page
                                 </Link>
                                 , or use one of the links in the menu.
