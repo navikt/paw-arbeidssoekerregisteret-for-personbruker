@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 import { fetchArbeidssoekerregisteretSnapshot, fetchTilgjengeligEgenvurdering } from '@/app/actions';
 import { fetchTilgjengeligeBekreftelser } from '@/app/bekreftelse/actions';
-import { fetchBrukerprofil } from '@/app/brukerprofil-api';
+import { fetchBrukerprofil, fetchLedigStillinger } from '@/app/brukerprofil-api';
 import { TilgjengeligBekreftelseLink } from '@/components/bekreftelse/tilgjengelig-bekreftelse-link';
 import Breadcrumbs from '@/components/breadcrumbs/breadcrumbs';
 import Egenvurdering from '@/components/egenvurdering/egenvurdering';
@@ -151,6 +151,9 @@ const StyrkLoftServerKomponent = async ({
         return null;
     }
 
+    const harAktiveSoek = data.tjenestestatus === 'AKTIV' && (data.stillingssoek ?? []).length > 0;
+    const ledigeStillinger = harAktiveSoek ? (await fetchLedigStillinger()).data : undefined;
+
     return (
         <>
             {erSkyraAktiv && (
@@ -159,7 +162,12 @@ const StyrkLoftServerKomponent = async ({
                     slug={'arbeids-og-velferdsetaten-nav/styrkeloft-eksperimentavslutning'}
                 />
             )}
-            <StyrkWidget sprak={sprak} brukerprofil={data} jobbmuligheterUrl={jobbmuligheterUrl} />
+            <StyrkWidget
+                sprak={sprak}
+                brukerprofil={data}
+                ledigeStillinger={ledigeStillinger}
+                jobbmuligheterUrl={jobbmuligheterUrl}
+            />
         </>
     );
 };

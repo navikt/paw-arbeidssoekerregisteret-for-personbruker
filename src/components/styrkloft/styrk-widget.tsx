@@ -1,7 +1,8 @@
 'use client';
 
 import type { Sprak } from '@navikt/arbeidssokerregisteret-utils';
-import { useReducer } from 'react';
+import { useMemo, useReducer, useState } from 'react';
+import { SWRConfig } from 'swr';
 import useSWRImmutable from 'swr/immutable';
 import { initialStyrkState, reducer } from '@/components/styrkloft/reducer';
 import StyrkLoft from '@/components/styrkloft/styrk-loft';
@@ -40,14 +41,24 @@ const swrFetcher = (url: string) => {
     });
 };
 
+const LEDIGE_STILLINGER_URL = `${process.env.NEXT_PUBLIC_BASE_PATH}/api/brukerprofil/ledigestillinger`;
+
 const useOnFetchStillinger = () => {
-    return useSWRImmutable(`${process.env.NEXT_PUBLIC_BASE_PATH}/api/brukerprofil/ledigestillinger`, swrFetcher, {
+    return useSWRImmutable(LEDIGE_STILLINGER_URL, swrFetcher, {
         suspense: true,
         revalidateOnMount: true,
     });
 };
 
 function StyrkWidget(props: Props) {
+    // Serverdata gjelder bare det opprinnelige søket. Etter at brukeren lagrer et nytt søk
+    // skal vi ikke vise gamle resultater mens nye hentes.
+    const [brukFallback, settBrukFallback] = useState(true);
+    const fallback = useMemo(
+        () => (brukFallback && props.ledigeStillinger ? { [LEDIGE_STILLINGER_URL]: props.ledigeStillinger } : {}),
+        [brukFallback, props.ledigeStillinger],
+    );
+
     const onSubmitTjenesteStatus = (status: Tjenestestatus) => {
         return fetcher(`${process.env.NEXT_PUBLIC_BASE_PATH}/api/brukerprofil/tjenestestatus`, {
             tjenestestatus: status,
@@ -55,6 +66,7 @@ function StyrkWidget(props: Props) {
     };
 
     const onSubmitStillingsSoek = (val: StillingsSoekPayload) => {
+        settBrukFallback(false);
         return fetcher(
             `${process.env.NEXT_PUBLIC_BASE_PATH}/api/brukerprofil/stillingsoek`,
             byggStillingssoekPayload(val),
@@ -64,15 +76,17 @@ function StyrkWidget(props: Props) {
     const [state, dispatch] = useReducer(reducer, props.brukerprofil, initialStyrkState);
 
     return (
-        <StyrkLoft
-            sprak={props.sprak}
-            jobbmuligheterUrl={props.jobbmuligheterUrl}
-            useOnFetchStillinger={useOnFetchStillinger}
-            onSubmitStillingsSoek={onSubmitStillingsSoek}
-            onSubmitTjenestestatus={onSubmitTjenesteStatus}
-            state={state}
-            dispatch={dispatch}
-        />
+        <SWRConfig value={{ fallback }}>
+            <StyrkLoft
+                sprak={props.sprak}
+                jobbmuligheterUrl={props.jobbmuligheterUrl}
+                useOnFetchStillinger={useOnFetchStillinger}
+                onSubmitStillingsSoek={onSubmitStillingsSoek}
+                onSubmitTjenestestatus={onSubmitTjenesteStatus}
+                state={state}
+                dispatch={dispatch}
+            />
+        </SWRConfig>
     );
 }
 
