@@ -14,7 +14,7 @@ interface Props {
     sprak: Sprak;
     brukerprofil: Brukerprofil;
     ledigeStillinger?: LedigeStillinger;
-    jobbmuligheterUrl?: string;
+    jobbmuligheterUrl: string;
 }
 
 function fetcher(path: string, body: any) {

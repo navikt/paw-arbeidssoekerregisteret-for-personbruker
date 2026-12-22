@@ -8,7 +8,7 @@ import styles from './stillingskort.module.css';
 interface Props {
     ledigStilling: JobbAnnonse;
     sprak: Sprak;
-    jobbmuligheterUrl?: string;
+    jobbmuligheterUrl: string;
 }
 
 const TEKSTER = {

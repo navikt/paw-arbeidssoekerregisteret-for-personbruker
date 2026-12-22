@@ -22,6 +22,7 @@ const meta = {
             },
         ],
         registrerArbeidssokerUrl: 'https://www.nav.no/arbeid',
+        jobbmuligheterUrl: 'https://www.nav.no/jobbmuligheter',
     },
     parameters: {
         nextjs: {

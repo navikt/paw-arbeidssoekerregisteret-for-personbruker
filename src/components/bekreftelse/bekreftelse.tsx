@@ -23,12 +23,12 @@ export interface BekreftelseProps {
     erAktivArbeidssoker: boolean;
     registrerArbeidssokerUrl: string;
     brukerprofil?: Brukerprofil;
-
+    jobbmuligheterUrl: string;
     onSubmit(data: BekreftelseSkjemaType): Promise<void>;
 }
 
 function Bekreftelse(props: BekreftelseProps) {
-    const { sprak, onSubmit, erAktivArbeidssoker, registrerArbeidssokerUrl, brukerprofil } = props;
+    const { sprak, onSubmit, erAktivArbeidssoker, registrerArbeidssokerUrl, brukerprofil, jobbmuligheterUrl } = props;
     const [visKvittering, settVisKvittering] = useState<boolean>(false);
     const [sisteBekreftlse, settSisteBekreftlse] = useState<BekreftelseSkjemaType>();
     const [tilgjengeligeBekreftelser, settTilgjengeligeBekreftelser] = useState<TilgjengeligeBekreftelser>(
@@ -74,6 +74,7 @@ function Bekreftelse(props: BekreftelseProps) {
                         loggAktivitet({ aktivitet: 'Trykker på "Bekreft neste periode"' });
                     }}
                     brukerprofil={brukerprofil}
+                    jobbmuligheterUrl={jobbmuligheterUrl}
                 />
             </Box>
         );

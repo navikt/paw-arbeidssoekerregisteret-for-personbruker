@@ -7,7 +7,9 @@ const meta = {
     title: 'Bekreftelse/Komponenter/Kvittering',
     component: Kvittering,
     tags: ['autodocs'],
-    args: {},
+    args: {
+        jobbmuligheterUrl: 'https://www.nav.no/jobbmuligheter',
+    },
     parameters: {
         nextjs: {
             appDirectory: true,

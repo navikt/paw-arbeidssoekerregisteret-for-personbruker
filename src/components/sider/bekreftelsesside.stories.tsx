@@ -60,6 +60,7 @@ const meta = {
         sistInnsendteBekreftelse: undefined,
         tilgjengeligeBekreftelser,
         registrerArbeidssokerUrl: 'https://www.nav.no/arbeid/arbeidssoker',
+        jobbmuligheterUrl: 'https://www.nav.no/jobbmuligheter',
         onSubmit: fn(async () => {}),
     },
     parameters: {

@@ -10,6 +10,7 @@ import Feil from '@/components/feil';
 import SettSprakIDekorator from '@/components/sett-sprak-i-dekorator';
 import BekreftelseSide from '@/components/sider/bekreftelsesside';
 import { BREADCRUMBS_TITLES, BREADCRUMBS_URLS } from '@/lib/breadcrumbs-tekster';
+import { hentJobbmuligheterUrl } from '@/lib/hent-jobbmuligheter-url';
 import { leggSprakTilEksternUrl } from '@/lib/sprak-avhengig-url';
 import type { NextPageProps } from '../../../types/next';
 
@@ -45,6 +46,7 @@ async function BekreftelseServerComponent({
             sistInnsendteBekreftelse={sistInnsendteBekreftelse}
             registrerArbeidssokerUrl={leggSprakTilEksternUrl(process.env.REGISTRER_ARBEIDSSOKER_URL!, sprak)}
             brukerprofil={brukerprofil}
+            jobbmuligheterUrl={hentJobbmuligheterUrl()}
         />
     );
 }

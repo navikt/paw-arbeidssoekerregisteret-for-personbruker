@@ -25,6 +25,7 @@ const meta = {
             },
         ],
         registrerArbeidssokerUrl: 'https://www.nav.no/arbeid/arbeidssoker',
+        jobbmuligheterUrl: 'https://www.nav.no/jobbmuligheter',
         onSubmit: async () => {},
     },
     parameters: {
