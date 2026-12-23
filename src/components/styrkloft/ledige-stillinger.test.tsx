@@ -58,6 +58,7 @@ function renderKomponent({
         <LedigeStillinger
             useOnFetchData={() => ({ data })}
             sprak="nb"
+            jobbmuligheterUrl="https://www.nav.no/jobbmuligheter"
             kanSeDirektemeldteStillinger={kanSeDirektemeldteStillinger}
         />,
     );

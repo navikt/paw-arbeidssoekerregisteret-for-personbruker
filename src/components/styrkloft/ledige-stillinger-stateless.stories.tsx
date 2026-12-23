@@ -6,7 +6,9 @@ const meta = {
     title: 'Styrkløft/Komponenter/Ledige stillinger',
     component: LedigeStillingerStateless,
     tags: ['autodocs'],
-    args: {},
+    args: {
+        jobbmuligheterUrl: 'https://www.nav.no/jobbmuligheter',
+    },
 } satisfies Meta<typeof LedigeStillingerStateless>;
 
 export default meta;

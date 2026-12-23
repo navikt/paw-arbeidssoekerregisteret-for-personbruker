@@ -12,6 +12,7 @@ interface StyrkLoftStoryProps {
     onSubmitStillingsSoek(data: any): Promise<void>;
     useOnFetchStillinger(): { data?: any; error?: Error };
     sprak: Sprak;
+    jobbmuligheterUrl: string;
 }
 
 function StyrkLoftWithState(props: StyrkLoftStoryProps) {
@@ -24,7 +25,9 @@ const meta = {
     title: 'Styrkløft/Styrkløft',
     component: StyrkLoftWithState,
     tags: ['autodocs'],
-    args: {},
+    args: {
+        jobbmuligheterUrl: 'https://www.nav.no/jobbmuligheter',
+    },
 } satisfies Meta<typeof StyrkLoftWithState>;
 
 export default meta;

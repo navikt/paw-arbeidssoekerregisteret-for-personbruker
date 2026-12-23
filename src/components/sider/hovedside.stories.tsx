@@ -77,6 +77,7 @@ function StyrkLoftMedStatiskData({
     return (
         <StyrkLoft
             sprak={sprak}
+            jobbmuligheterUrl="https://www.nav.no/jobbmuligheter"
             state={state}
             dispatch={dispatch}
             onSubmitTjenestestatus={async (_status: Tjenestestatus) => {}}

@@ -14,6 +14,7 @@ interface Props {
     brukerprofil?: Brukerprofil;
     onClick(): void;
     isStorybook?: boolean;
+    jobbmuligheterUrl: string;
 }
 
 const TEKSTER = {
@@ -50,7 +51,7 @@ const TEKSTER = {
 };
 
 const Kvittering = (props: Props) => {
-    const { sprak, erUtmeldt, harFlereBekreftelser, onClick, brukerprofil } = props;
+    const { sprak, erUtmeldt, harFlereBekreftelser, onClick, brukerprofil, jobbmuligheterUrl } = props;
     const tekst = lagHentTekstForSprak(TEKSTER, sprak);
     const headingRef = useRef<HTMLHeadingElement>(null);
 
@@ -109,7 +110,11 @@ const Kvittering = (props: Props) => {
                                 slug={'arbeids-og-velferdsetaten-nav/styrkeloft-eksperimentavslutning'}
                             />
                             <Box marginBlock="space-16">
-                                <StyrkWidget sprak={sprak} brukerprofil={brukerprofil} />
+                                <StyrkWidget
+                                    sprak={sprak}
+                                    brukerprofil={brukerprofil}
+                                    jobbmuligheterUrl={jobbmuligheterUrl}
+                                />
                             </Box>
                         </>
                     )}

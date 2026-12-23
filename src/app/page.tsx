@@ -15,6 +15,7 @@ import StyrkloftSkyra from '@/components/skyra/styrkloft-skyra';
 import StyrkWidget from '@/components/styrkloft/styrk-widget';
 import { BREADCRUMBS_TITLES, BREADCRUMBS_URLS } from '@/lib/breadcrumbs-tekster';
 import { hentInnloggingsNivaa } from '@/lib/hent-innloggings-nivaa';
+import { hentJobbmuligheterUrl } from '@/lib/hent-jobbmuligheter-url';
 import { leggSprakTilEksternUrl } from '@/lib/sprak-avhengig-url';
 import { isEnabled } from '@/lib/unleash-is-enabled';
 import unleashKeys from '@/unleash-keys';
@@ -22,7 +23,6 @@ import type { NextPageProps } from '../../types/next';
 
 interface Props {
     sprak: Sprak;
-    jobbmuligheterUrl?: string;
 }
 
 interface SamletInformasjonProps extends Props {
@@ -94,7 +94,7 @@ async function SamletInformasjonServerComponent({
                         sprak={sprak}
                         brukerprofilPromise={brukerprofilPromise}
                         skyraPromise={skyraPromise}
-                        jobbmuligheterUrl={process.env.JOBBMULIGHETER_URL}
+                        jobbmuligheterUrl={hentJobbmuligheterUrl()}
                     />
                 </Suspense>
             }
@@ -137,6 +137,7 @@ const EgenvurderingServerKomponent = async ({ sprak, egenvurderingPromise }: Ege
 interface StyrkLoftProps extends Props {
     brukerprofilPromise: ReturnType<typeof fetchBrukerprofil>;
     skyraPromise: ReturnType<typeof isEnabled>;
+    jobbmuligheterUrl: string;
 }
 
 const StyrkLoftServerKomponent = async ({

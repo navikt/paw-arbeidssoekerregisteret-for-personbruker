@@ -6,7 +6,9 @@ const meta = {
     title: 'Styrkløft/Komponenter/Aktiv bruker/Stateless',
     component: AktivBrukerStateless,
     tags: ['autodocs'],
-    args: {},
+    args: {
+        jobbmuligheterUrl: 'https://www.nav.no/jobbmuligheter',
+    },
 } satisfies Meta<typeof AktivBrukerStateless>;
 
 export default meta;

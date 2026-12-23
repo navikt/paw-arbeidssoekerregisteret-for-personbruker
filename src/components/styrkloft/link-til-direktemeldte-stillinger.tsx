@@ -18,7 +18,7 @@ const TEKSTER = {
 
 type LinkTilDirektemeldteStillingerProps = {
     sprak: Sprak;
-    jobbmuligheterUrl?: string;
+    jobbmuligheterUrl: string;
 };
 
 const LinkTilDirektemeldteStillinger: React.FC<LinkTilDirektemeldteStillingerProps> = (props) => {

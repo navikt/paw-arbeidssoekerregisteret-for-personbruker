@@ -15,7 +15,7 @@ interface Props {
     resultat: JobbAnnonse[];
     soek: any;
     sprak: Sprak;
-    jobbmuligheterUrl?: string;
+    jobbmuligheterUrl: string;
     antallSider: number;
     aktivSide: number;
     onClick: (side: any) => void;

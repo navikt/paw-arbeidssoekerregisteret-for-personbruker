@@ -7,7 +7,7 @@ import type { LedigeStillinger as LedigeStillingerSoek } from '@/model/brukerpro
 interface Props {
     useOnFetchData(): { data?: LedigeStillingerSoek; error?: Error };
     sprak: Sprak;
-    jobbmuligheterUrl?: string;
+    jobbmuligheterUrl: string;
     kanSeDirektemeldteStillinger: boolean;
 }
 export type AktivFane = 'ledigeStillinger' | 'direktemeldteStillinger';

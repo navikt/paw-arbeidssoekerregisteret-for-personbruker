@@ -21,7 +21,7 @@ export interface AktivBrukerProps {
 
     state: StyrkState;
     sprak: Sprak;
-    jobbmuligheterUrl?: string;
+    jobbmuligheterUrl: string;
 }
 
 function initLagretSok(brukerprofil: Brukerprofil): StillingsSoekPayload {

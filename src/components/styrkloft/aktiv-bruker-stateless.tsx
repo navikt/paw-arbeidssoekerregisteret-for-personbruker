@@ -13,7 +13,7 @@ import type { StillingsSoekPayload } from '@/model/stillings-soek';
 interface Props {
     brukerprofil: Brukerprofil;
     sprak: Sprak;
-    jobbmuligheterUrl?: string;
+    jobbmuligheterUrl: string;
     visEndreSok: boolean;
     visAvmeldModal: boolean;
     onEditSearch: () => void;

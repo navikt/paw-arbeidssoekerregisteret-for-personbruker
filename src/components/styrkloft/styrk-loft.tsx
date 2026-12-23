@@ -21,7 +21,7 @@ interface Props {
     state: StyrkState;
     dispatch: ActionDispatch<[StyrkAction]>;
     sprak: Sprak;
-    jobbmuligheterUrl?: string;
+    jobbmuligheterUrl: string;
 }
 
 interface StatelessProps extends Omit<Props, 'dispatch'> {
